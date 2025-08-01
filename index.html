@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego de Amor</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: url('https://images.unsplash.com/photo-1603052877453-070dd4218c3b?auto=format&fit=crop&w=1200&q=80') no-repeat center center fixed;
+      background-size: cover;
+      font-family: cursive;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff99cc, #ff66b2);
+      box-shadow: 0 0 10px #ff66b2;
+      width: 60px;
+      height: 60px;
+      animation: float 12s linear infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+
+    #heartButton, #giftButton {
+      display: none;
+      position: fixed;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 20px;
+      border: none;
+      border-radius: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      color: white;
+      background: #ff3385;
+      box-shadow: 0 0 20px #ff99cc;
+      animation: pulse 2s infinite;
+      z-index: 3;
+    }
+
+    #giftButton {
+      background: #ff66b2;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        transform: translateX(-50%) scale(1.1);
+      }
+      100% {
+        transform: translateX(-50%) scale(1);
+      }
+    }
+
+    #messageBox, #loveLetter, #popMessage {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px pink;
+      max-width: 80%;
+      text-align: center;
+      font-size: 20px;
+      color: #cc0066;
+      z-index: 2;
+    }
+
+    #popMessage {
+      font-size: 28px;
+      color: #ff0077;
+      font-weight: bold;
+    }
+
+    #loveLetter {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #99004d;
+    }
+  </style>
+</head>
+<body>
+
+<button id="heartButton">💖 Presióname princesa 💖</button>
+<button id="giftButton">🎁 Abre tu regalito</button>
+
+<div id="messageBox">GANASTE ERES LA MEJOR MI NIÑA 💕</div>
+<div id="popMessage"></div>
+<div id="loveLetter">
+  <h2>Para la mejor novia del mundo:</h2>
+  <p>
+    Mi amor, esta carta es para recordarte cuánto te amo. <br>
+    Cada burbuja que tronaste fue una muestra de lo especial que eres. <br><br>
+    Eres mi alegría, mi inspiración, y mi razón de sonreír. <br>
+    Gracias por estar a mi lado, por cada risa, por cada abrazo. <br>
+    No hay nadie como tú en este mundo. <br><br>
+    Te amo más que a nada, y siempre lo haré. ❤️<br>
+    Con todo mi amor,<br>
+    Tu eterno enamorado. 💌
+  </p>
+</div>
+
+<script>
+  const messages = [
+    "Te amo 💖", "Eres mi todo 🌹", "Mi princesa 👑", "Amor eterno 💕",
+    "Besitos 😘", "Mi corazón es tuyo ❤️", "Tu sonrisa es mi sol ☀️",
+    "Mi cielo 🌈", "Eres única 🌟", "Contigo todo es mejor 💫",
+    "Mi chiquita hermosa 🥰", "Cada día te amo más 💌", "Tú y yo por siempre 💍",
+    "Dulzura pura 🍭", "Mi razón de vivir 💗", "Mi reina 💎",
+    "Eres mi hogar 🏡", "Amarte es un regalo 🎁", "Contigo soy feliz 🎈",
+    "Gracias por existir 🌸"
+  ];
+
+  let count = 0;
+
+  function createBubble() {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    const message = messages[Math.floor(Math.random() * messages.length)];
+    bubble.setAttribute("data-msg", message);
+    bubble.textContent = "💬";
+
+    bubble.style.left = Math.random() * (window.innerWidth - 60) + "px";
+    document.body.appendChild(bubble);
+
+    bubble.addEventListener("click", () => {
+      const msg = bubble.getAttribute("data-msg");
+      showPopMessage(msg);
+      bubble.remove();
+      count++;
+      if (count === 20) {
+        document.getElementById("heartButton").style.display = "block";
+      }
+    });
+
+    setTimeout(() => bubble.remove(), 12000);
+  }
+
+  function showPopMessage(text) {
+    const pop = document.getElementById("popMessage");
+    pop.textContent = text;
+    pop.style.display = "block";
+    setTimeout(() => {
+      pop.style.display = "none";
+    }, 2000);
+  }
+
+  setInterval(() => {
+    for (let i = 0; i < 3; i++) {
+      createBubble();
+    }
+  }, 1500);
+
+  document.getElementById("heartButton").onclick = () => {
+    document.getElementById("messageBox").style.display = "block";
+    document.getElementById("heartButton").style.display = "none";
+    setTimeout(() => {
+      document.getElementById("messageBox").style.display = "none";
+      document.getElementById("giftButton").style.display = "block";
+    }, 3000);
+  };
+
+  document.getElementById("giftButton").onclick = () => {
+    document.getElementById("loveLetter").style.display = "block";
+    document.getElementById("giftButton").style.display = "none";
+  };
+</script>
+
+</body>
+</html>
